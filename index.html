@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean Rite Two-Store Visit Checklist | Mobile Editable</title>
+  <style>
+    :root {
+      --blue: #0b42a0;
+      --blue2: #006fd6;
+      --yellow: #ffe52c;
+      --yellow2: #f7c600;
+      --ink: #14213d;
+      --muted: #64748b;
+      --line: rgba(11, 66, 160, 0.16);
+      --bg: #f5f9ff;
+      --white: #ffffff;
+      --good: #0e9f6e;
+      --warn: #f59e0b;
+      --shadow: 0 18px 44px rgba(11, 66, 160, 0.16);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,229,44,0.26), transparent 25rem),
+        radial-gradient(circle at top right, rgba(0,111,214,0.15), transparent 26rem),
+        linear-gradient(180deg, #ffffff, var(--bg));
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .app {
+      width: min(980px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 90px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      margin: 0 -14px 22px;
+      padding: 12px 14px;
+    }
+
+    .topbar {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 5px solid var(--blue);
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-weight: 1000;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button,
+    .button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--white);
+      background: var(--blue);
+      box-shadow: 0 8px 20px rgba(11,66,160,0.15);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    button.secondary {
+      color: var(--blue);
+      background: var(--yellow);
+    }
+
+    button.light {
+      color: var(--blue);
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(255,229,44,0.42), transparent 20rem),
+        linear-gradient(135deg, var(--blue), #00296f);
+      border-radius: 30px;
+      color: var(--white);
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 26px solid rgba(255,255,255,0.12);
+      right: -86px;
+      bottom: -98px;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-weight: 900;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pill span {
+      width: 8px;
+      height: 8px;
+      background: var(--yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(255,229,44,0.13);
+    }
+
+    .hero h2 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.15rem, 8vw, 4.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.84);
+      max-width: 760px;
+      font-size: 1.03rem;
+      margin: 0;
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 16px 0 2px;
+      margin-bottom: 20px;
+    }
+
+    .quick-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 13px;
+      color: var(--blue);
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(11,66,160,0.06);
+      font-size: 0.86rem;
+    }
+
+    section {
+      margin-top: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(11,66,160,0.07);
+      overflow: hidden;
+    }
+
+    .section-head {
+      padding: 20px;
+      background: linear-gradient(135deg, #eaf6ff, #ffffff 68%, rgba(255,229,44,0.2));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h3 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font: inherit;
+      background: #fbfdff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--blue2);
+      box-shadow: 0 0 0 4px rgba(0,111,214,0.12);
+    }
+
+    .check-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fbfdff;
+    }
+
+    .item-title {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .item-title b {
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .ratings {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 8px 0 10px;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating span {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--blue);
+      font-weight: 1000;
+      cursor: pointer;
+    }
+
+    .rating input:checked + span {
+      background: var(--yellow);
+      border-color: var(--yellow2);
+      color: var(--blue);
+      box-shadow: inset 0 0 0 2px rgba(11,66,160,0.1);
+    }
+
+    .notes {
+      min-height: 64px;
+      font-size: 0.94rem;
+    }
+
+    .plain-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .plain-list .task {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fbfdff;
+    }
+
+    .task input {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      accent-color: var(--blue);
+    }
+
+    .task span {
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .summary-box {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box h4 {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .mobile-save {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 18px 44px rgba(11,66,160,0.18);
+    }
+
+    .saved {
+      position: fixed;
+      left: 50%;
+      bottom: 82px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--good);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 900;
+      opacity: 0;
+      transition: 0.25s ease;
+      z-index: 80;
+      pointer-events: none;
+      box-shadow: var(--shadow);
+    }
+
+    .saved.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .actions {
+        display: none;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .section-head {
+        padding: 18px 14px;
+      }
+
+      .ratings {
+        gap: 6px;
+      }
+
+      .rating span {
+        min-height: 40px;
+      }
+    }
+
+    @media print {
+      header,
+      .quick-nav,
+      .mobile-save,
+      .saved,
+      button {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .app {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      textarea,
+      input,
+      select {
+        border: 1px solid #aaa;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">CR</div>
+        <div>
+          <h1>Two-Store Visit Checklist</h1>
+          <p>Mobile editable checklist for Orion Ford</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="light" onclick="saveForm(true)">Save</button>
+        <button class="secondary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="hero">
+      <div class="pill"><span></span> Clean Rite GM Preparation Tool</div>
+      <h2>Visit like a customer. Think like a GM.</h2>
+      <p>
+        Use this checklist while visiting two Clean Rite locations. Capture the customer experience,
+        store operations, wash-and-fold flow, quick wins, and owner-ready observations.
+      </p>
+    </div>
+
+    <nav class="quick-nav" aria-label="Checklist quick links">
+      <a href="#store-info">Store Info</a>
+      <a href="#customer">Customer View</a>
+      <a href="#gm">GM View</a>
+      <a href="#wdf">Wash & Fold</a>
+      <a href="#quickwins">Quick Wins</a>
+      <a href="#summary">Summary</a>
+    </nav>
+
+    <form id="checklistForm">
+      <section id="store-info">
+        <div class="section-head">
+          <h3>Store Visit Info</h3>
+          <p>Fill this out before and during each store visit.</p>
+        </div>
+        <div class="content grid-2">
+          <div>
+            <div class="field">
+              <label for="store1-location">Store 1 Location</label>
+              <input id="store1-location" name="store1-location" placeholder="Enter location" />
+            </div>
+            <div class="field">
+              <label for="store1-date">Store 1 Date / Time</label>
+              <input id="store1-date" name="store1-date" placeholder="Example: Monday 10:30 AM" />
+            </div>
+            <div class="field">
+              <label for="store1-traffic">Store 1 Traffic Level</label>
+              <select id="store1-traffic" name="store1-traffic">
+                <option value="">Select one</option>
+                <option>Slow</option>
+                <option>Steady</option>
+                <option>Busy</option>
+                <option>Very Busy</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="store2-location">Store 2 Location</label>
+              <input id="store2-location" name="store2-location" placeholder="Enter location" />
+            </div>
+            <div class="field">
+              <label for="store2-date">Store 2 Date / Time</label>
+              <input id="store2-date" name="store2-date" placeholder="Example: Saturday 2:00 PM" />
+            </div>
+            <div class="field">
+              <label for="store2-traffic">Store 2 Traffic Level</label>
+              <select id="store2-traffic" name="store2-traffic">
+                <option value="">Select one</option>
+                <option>Slow</option>
+                <option>Steady</option>
+                <option>Busy</option>
+                <option>Very Busy</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="customer">
+        <div class="section-head">
+          <h3>Part 1: Visit as a Customer</h3>
+          <p>Score each area from 1 to 5. Add notes you can speak to in the interview.</p>
+        </div>
+        <div class="content check-card" id="customerItems"></div>
+      </section>
+
+      <section id="gm">
+        <div class="section-head">
+          <h3>Part 2: Visit as a General Manager</h3>
+          <p>Look for standards, systems, staffing, machine readiness, and store control.</p>
+        </div>
+        <div class="content check-card" id="gmItems"></div>
+      </section>
+
+      <section id="wdf">
+        <div class="section-head">
+          <h3>Wash & Fold Center</h3>
+          <p>Focus on organization, order handling, quality control, and customer communication.</p>
+        </div>
+        <div class="content check-card" id="wdfItems"></div>
+      </section>
+
+      <section id="growth">
+        <div class="section-head">
+          <h3>Revenue & Growth Opportunities</h3>
+          <p>Use this section to show you think beyond the floor and into business growth.</p>
+        </div>
+        <div class="content plain-list" id="growthItems"></div>
+      </section>
+
+      <section id="quickwins">
+        <div class="section-head">
+          <h3>Quick Wins</h3>
+          <p>Write down fixes you could realistically address in the first 30 days.</p>
+        </div>
+        <div class="content grid-2">
+          <div>
+            <div class="field">
+              <label for="store1-wins">Store 1 Quick Wins</label>
+              <textarea id="store1-wins" name="store1-wins" placeholder="1.&#10;2.&#10;3."></textarea>
+            </div>
+            <div class="field">
+              <label for="store1-issues">Store 1 Customer Pain Points</label>
+              <textarea id="store1-issues" name="store1-issues" placeholder="What would bother a customer here?"></textarea>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="store2-wins">Store 2 Quick Wins</label>
+              <textarea id="store2-wins" name="store2-wins" placeholder="1.&#10;2.&#10;3."></textarea>
+            </div>
+            <div class="field">
+              <label for="store2-issues">Store 2 Customer Pain Points</label>
+              <textarea id="store2-issues" name="store2-issues" placeholder="What would bother a customer here?"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions">
+        <div class="section-head">
+          <h3>Questions to Answer After Each Visit</h3>
+          <p>These notes can become your interview talking points.</p>
+        </div>
+        <div class="content">
+          <div class="field">
+            <label for="noticed">What is the first thing I noticed when I walked in?</label>
+            <textarea id="noticed" name="noticed"></textarea>
+          </div>
+          <div class="field">
+            <label for="return">What would make a customer come back?</label>
+            <textarea id="return" name="return"></textarea>
+          </div>
+          <div class="field">
+            <label for="leave">What would make a customer choose another laundromat?</label>
+            <textarea id="leave" name="leave"></textarea>
+          </div>
+          <div class="field">
+            <label for="team-visible">Was the team visible and active?</label>
+            <textarea id="team-visible" name="team-visible"></textarea>
+          </div>
+          <div class="field">
+            <label for="managed">Did the store feel managed or just open?</label>
+            <textarea id="managed" name="managed"></textarea>
+          </div>
+          <div class="field">
+            <label for="systems">What needs a checklist, system, or coaching?</label>
+            <textarea id="systems" name="systems"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary">
+        <div class="section-head">
+          <h3>Owner-Ready Summary</h3>
+          <p>Use this final section to prepare what you will say to ownership or during the interview.</p>
+        </div>
+        <div class="content">
+          <div class="summary-box">
+            <h4>My Observation</h4>
+            <textarea name="observation" placeholder="I visited two Clean Rite locations as both a customer and future General Manager..."></textarea>
+          </div>
+          <div class="summary-box">
+            <h4>What I Learned</h4>
+            <textarea name="learned" placeholder="The strongest stores have clear standards, visible staff, clean folding areas..."></textarea>
+          </div>
+          <div class="summary-box">
+            <h4>My First 30-Day Focus</h4>
+            <textarea name="focus" placeholder="If selected as GM, I would focus on cleanliness, machine tracking, staff accountability..."></textarea>
+          </div>
+          <div class="summary-box">
+            <h4>My Value as GM</h4>
+            <textarea name="value" placeholder="I would lead from the floor, support the team, listen to customers, track the numbers..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Tip: Use the Save button while visiting. Use Print / Save PDF when you are finished.
+      </p>
+    </form>
+  </main>
+
+  <div class="mobile-save">
+    <button onclick="saveForm(true)">Save</button>
+    <button class="secondary" onclick="window.print()">Print / PDF</button>
+  </div>
+
+  <div class="saved" id="savedToast">Saved on this device</div>
+
+  <script>
+    const customerItems = [
+      "Exterior looks clean and welcoming",
+      "Signage is easy to see",
+      "Parking / entrance feels safe",
+      "Windows and doors are clean",
+      "Store feels easy to enter as a first-time customer",
+      "Store smells fresh and clean",
+      "Floors are clean and dry",
+      "Machines are easy to find and use",
+      "Prices / instructions are clear",
+      "Seating area is clean",
+      "Folding tables are available and clean",
+      "Laundry carts are available",
+      "Bathroom is clean if available",
+      "Temperature / lighting feels comfortable",
+      "Staff greeted customers",
+      "Staff looked present and engaged",
+      "Staff answered questions clearly",
+      "Staff checked the floor regularly",
+      "Staff handled customers professionally"
+    ];
+
+    const gmItems = [
+      "Machines appear operational",
+      "Broken machines are clearly labeled",
+      "Staff has a visible routine",
+      "Cleaning is being maintained during the shift",
+      "Trash is controlled",
+      "Carts are being returned to the right areas",
+      "Folding areas are organized",
+      "Supplies appear stocked",
+      "Store flow makes sense during busy periods"
+    ];
+
+    const wdfItems = [
+      "Wash & fold area looks organized",
+      "Orders appear separated and labeled",
+      "Folded laundry looks neat",
+      "Staff handles laundry professionally",
+      "Turnaround process appears smooth",
+      "Customers know where to drop off / pick up"
+    ];
+
+    const growthItems = [
+      "Promote wash & fold better",
+      "Improve signage",
+      "Improve customer greeting",
+      "Upsell services",
+      "Improve reviews",
+      "Reduce machine downtime",
+      "Improve cleanliness standards"
+    ];
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    function renderRatingItem(containerId, items, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map((item, index) => {
+        const key = `${prefix}-${index}-${slugify(item)}`;
+        const ratings = [1,2,3,4,5].map(num => `
+          <label class="rating">
+            <input type="radio" name="${key}-rating" value="${num}" />
+            <span>${num}</span>
+          </label>
+        `).join("");
+
+        return `
+          <div class="item">
+            <div class="item-title">
+              <b>${item}</b>
+            </div>
+            <label>Score</label>
+            <div class="ratings">${ratings}</div>
+            <textarea class="notes" name="${key}-notes" placeholder="Notes for this item..."></textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTasks(containerId, items, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map((item, index) => {
+        const key = `${prefix}-${index}-${slugify(item)}`;
+        return `
+          <label class="task">
+            <input type="checkbox" name="${key}" />
+            <span>${item}</span>
+          </label>
+          <textarea class="notes" name="${key}-notes" placeholder="Notes / opportunity..."></textarea>
+        `;
+      }).join("");
+    }
+
+    renderRatingItem("customerItems", customerItems, "customer");
+    renderRatingItem("gmItems", gmItems, "gm");
+    renderRatingItem("wdfItems", wdfItems, "wdf");
+    renderTasks("growthItems", growthItems, "growth");
+
+    const form = document.getElementById("checklistForm");
+    const STORAGE_KEY = "cleanRiteTwoStoreVisitChecklistV1";
+
+    function getFormData() {
+      const data = {};
+      const elements = form.querySelectorAll("input, textarea, select");
+
+      elements.forEach(el => {
+        if (!el.name && !el.id) return;
+        const key = el.name || el.id;
+
+        if (el.type === "radio") {
+          if (el.checked) data[key] = el.value;
+          else if (!(key in data)) data[key] = "";
+        } else if (el.type === "checkbox") {
+          data[key] = el.checked;
+        } else {
+          data[key] = el.value;
+        }
+      });
+
+      return data;
+    }
+
+    function setFormData(data) {
+      const elements = form.querySelectorAll("input, textarea, select");
+
+      elements.forEach(el => {
+        const key = el.name || el.id;
+        if (!(key in data)) return;
+
+        if (el.type === "radio") {
+          el.checked = data[key] === el.value;
+        } else if (el.type === "checkbox") {
+          el.checked = Boolean(data[key]);
+        } else {
+          el.value = data[key];
+        }
+      });
+    }
+
+    function saveForm(showToast = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormData()));
+
+      if (showToast) {
+        const toast = document.getElementById("savedToast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+    }
+
+    function loadForm() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        setFormData(JSON.parse(raw));
+      } catch (error) {
+        console.warn("Could not load saved checklist data.", error);
+      }
+    }
+
+    form.addEventListener("input", () => saveForm(false));
+    form.addEventListener("change", () => saveForm(false));
+
+    loadForm();
+  </script>
+</body>
+</html>
